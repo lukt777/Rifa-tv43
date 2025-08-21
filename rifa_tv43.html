@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rifa - TV 43"</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+    header { background: #4CAF50; color: white; text-align: center; padding: 20px; }
+    .container { padding: 20px; }
+    .info { margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 5px; }
+    .number { padding: 10px; text-align: center; border-radius: 5px; cursor: pointer; background: #fff; border: 1px solid #ccc; }
+    .number.disponivel { background: #e0ffe0; }
+    .number.reservado { background: #ffe680; }
+    .number.pago { background: #80e080; color: white; }
+    footer { text-align: center; padding: 10px; margin-top: 20px; background: #ddd; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎉 Rifa - TV 43"</h1>
+    <p>Participe e concorra a uma TV 43 polegadas!</p>
+    <p><b>Preço por número:</b> R$ 25,00</p>
+    <p><b>Data do sorteio:</b> 29/09</p>
+    <p><b>Chave Pix:</b> 13996520433</p>
+  </header>
+
+  <div class="container">
+    <div class="info">
+      <p>Clique nos números para reservar e marcar pagamento.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <footer>
+    <p>Boa sorte! 🍀</p>
+  </footer>
+
+  <script>
+    const grid = document.getElementById('grid');
+
+    // Criar 1000 números (001 a 1000)
+    for (let i = 1; i <= 1000; i++) {
+      const num = document.createElement('div');
+      num.classList.add('number', 'disponivel');
+      num.innerText = i.toString().padStart(3, '0');
+
+      num.addEventListener('click', () => {
+        if (num.classList.contains('disponivel')) {
+          num.classList.remove('disponivel');
+          num.classList.add('reservado');
+        } else if (num.classList.contains('reservado')) {
+          num.classList.remove('reservado');
+          num.classList.add('pago');
+        } else if (num.classList.contains('pago')) {
+          num.classList.remove('pago');
+          num.classList.add('disponivel');
+        }
+      });
+
+      grid.appendChild(num);
+    }
+  </script>
+</body>
+</html>
